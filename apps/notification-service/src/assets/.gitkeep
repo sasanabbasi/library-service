@@ -1,0 +1,3 @@
+# This file ensures the assets directory is tracked by git
+# and allows webpack to successfully process the assets glob pattern
+

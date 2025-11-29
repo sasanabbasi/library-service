@@ -1,0 +1,24 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "lib": ["ES2022"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@library-service/common": ["libs/common/src/index.ts"],
+      "@library-service/database-client": ["libs/database-client/src/index.ts"],
+      "@library-service/middleware": ["libs/middleware/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}
+

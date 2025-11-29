@@ -1,0 +1,56 @@
+{
+  "name": "library-cron",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/library-cron/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/webpack:webpack",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "defaultConfiguration": "production",
+      "options": {
+        "target": "node",
+        "compiler": "tsc",
+        "outputPath": "dist/apps/library-cron",
+        "main": "apps/library-cron/src/main.ts",
+        "tsConfig": "apps/library-cron/tsconfig.app.json",
+        "assets": [
+          "apps/library-cron/src/assets"
+        ],
+        "isolatedConfig": true,
+        "webpackConfig": "apps/library-cron/webpack.config.js"
+      },
+      "configurations": {
+        "development": {},
+        "production": {
+          "optimization": true,
+          "extractLicenses": true,
+          "inspect": false
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/js:node",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "library-cron:build"
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "library-cron:build:development"
+        },
+        "production": {
+          "buildTarget": "library-cron:build:production"
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  },
+  "tags": []
+}
+

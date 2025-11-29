@@ -1,0 +1,56 @@
+{
+  "name": "wallet-service",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/wallet-service/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/webpack:webpack",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "defaultConfiguration": "production",
+      "options": {
+        "target": "node",
+        "compiler": "tsc",
+        "outputPath": "dist/apps/wallet-service",
+        "main": "apps/wallet-service/src/main.ts",
+        "tsConfig": "apps/wallet-service/tsconfig.app.json",
+        "assets": [
+          "apps/wallet-service/src/assets"
+        ],
+        "isolatedConfig": true,
+        "webpackConfig": "apps/wallet-service/webpack.config.js"
+      },
+      "configurations": {
+        "development": {},
+        "production": {
+          "optimization": true,
+          "extractLicenses": true,
+          "inspect": false
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/js:node",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "wallet-service:build"
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "wallet-service:build:development"
+        },
+        "production": {
+          "buildTarget": "wallet-service:build:production"
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  },
+  "tags": []
+}
+

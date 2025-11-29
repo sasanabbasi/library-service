@@ -1,0 +1,26 @@
+{
+  "name": "database-client",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/database-client/src",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/database-client",
+        "main": "libs/database-client/src/index.ts",
+        "tsConfig": "libs/database-client/tsconfig.lib.json",
+        "assets": [
+          "libs/database-client/*.md"
+        ]
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  },
+  "tags": []
+}

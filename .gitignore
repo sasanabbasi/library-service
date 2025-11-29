@@ -1,0 +1,11 @@
+node_modules
+dist
+.nx
+coverage
+*.log
+.env
+.env.local
+.DS_Store
+libs/database-client/.generated
+prisma/migrations
+
