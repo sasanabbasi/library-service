@@ -1,14 +1,12 @@
 import { WalletRepository } from '../repositories/wallet.repository';
 import { TransactionRepository } from '../repositories/transaction.repository';
 import { Wallet } from '@library-service/common';
-import { getPrismaClient } from '../prisma.service';
 import { UserRepository } from '../repositories/user.repository';
 
 export class WalletService {
   private walletRepository: WalletRepository;
   private transactionRepository: TransactionRepository;
   private userRepository: UserRepository;
-  private prisma = getPrismaClient();
 
   constructor() {
     this.walletRepository = new WalletRepository();
@@ -93,8 +91,8 @@ export class WalletService {
     relatedEntityId?: string,
     relatedEntityType?: string
   ): Promise<Wallet> {
-    return this.prisma.$transaction(async (tx) => {
-      const wallet = await tx.wallet.findUnique({ where: { id: walletId } });
+    return this.walletRepository.transaction(async (tx) => {
+      const wallet = await this.walletRepository.findByIdWithTransaction(walletId, tx);
       if (!wallet) {
         throw new Error('Wallet not found');
       }
@@ -105,13 +103,14 @@ export class WalletService {
 
       const newBalance = type === 'CREDIT' ? wallet.balance + amount : wallet.balance - amount;
 
-      const updatedWallet = await tx.wallet.update({
-        where: { id: walletId },
-        data: { balance: newBalance },
-      });
+      const updatedWallet = await this.walletRepository.updateWithTransaction(
+        walletId,
+        { balance: newBalance },
+        tx
+      );
 
-      await tx.transaction.create({
-        data: {
+      await this.transactionRepository.createWithTransaction(
+        {
           walletId,
           amount,
           type: type as any,
@@ -119,15 +118,10 @@ export class WalletService {
           relatedEntityId,
           relatedEntityType,
         },
-      });
+        tx
+      );
 
-      return {
-        id: updatedWallet.id,
-        userId: updatedWallet.userId,
-        balance: updatedWallet.balance,
-        createdAt: updatedWallet.createdAt,
-        updatedAt: updatedWallet.updatedAt,
-      };
+      return updatedWallet;
     });
   }
 }

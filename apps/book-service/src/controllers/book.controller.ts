@@ -17,14 +17,12 @@ export class BookController {
   }
 
   private setupRoutes() {
-    // Admin routes (must come before /:id to avoid route conflicts)
+    // Admin routes
     this.router.get('/search', adminMiddleware, this.searchBooks.bind(this));
 
     // User routes
     this.router.get('/:id', userMiddleware, this.getBookById.bind(this));
     this.router.get('/', userMiddleware, this.getAllBooks.bind(this));
-
-    // User routes
     this.router.post(
       '/borrow',
       userMiddleware,

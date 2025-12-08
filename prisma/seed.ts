@@ -5,12 +5,12 @@ import path from 'path';
 const prisma = new PrismaClient();
 
 // Load books from books.json in this folder
-const booksPath = path.join(__dirname, 'books.json');
+const booksPath = path.join(__dirname, 'seeds', 'books.json');
 const booksRaw = fs.readFileSync(booksPath, 'utf-8');
 const books = JSON.parse(booksRaw);
 
-// Load users from users.json in this folder
-const usersPath = path.join(__dirname, 'users.json');
+// Load users from users.json in seeds folder
+const usersPath = path.join(__dirname, 'seeds', 'users.json');
 const usersRaw = fs.readFileSync(usersPath, 'utf-8');
 const users = JSON.parse(usersRaw);
 

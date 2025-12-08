@@ -7,6 +7,11 @@ export class TransactionRepository extends BaseRepository<Transaction, PrismaTra
     super('transaction');
   }
 
+  async createWithTransaction(data: any, tx: any): Promise<Transaction> {
+    const result = await tx.transaction.create({ data });
+    return this.mapToEntity(result);
+  }
+
   protected mapToEntity(transaction: PrismaTransaction): Transaction {
     return {
       id: transaction.id,

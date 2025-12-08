@@ -47,5 +47,9 @@ export abstract class BaseRepository<TEntity, TPrismaModel> {
     return this.getModel().count({ where });
   }
 
+  async transaction<T>(callback: (tx: any) => Promise<T>): Promise<T> {
+    return this.prisma.$transaction(callback);
+  }
+
   protected abstract mapToEntity(prismaModel: TPrismaModel): TEntity;
 }
